@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JaMeelia &amp; Vladislav · Sekun</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,600&family=Manrope:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion, hushed: a private screening programme for one couple
+   IDEA the day laid out as a strip of film, frame by frame
+   PICTURE Huỳnh & Diana's bride at the window, full width; then an interactive film strip of their day
+   COLOUR Sekun cream ground, deep olive-black ink, brass accent, film-black strip; night is the same in reverse
+   TYPE Cormorant Garamond for names and titles + Manrope for text
+   LAYOUT photo band with names in its corner; letter; films; strip; option cards; photographer; next steps. Phone stacks in that order */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8E7,#15140f);--ink:light-dark(#23261F,#f3ecd9);--mute:light-dark(#66655A,#b3ad9c);--line:light-dark(#e6dcc3,#34312a);--acc:light-dark(#8F6428,#d6a764);--card:light-dark(#fffdf6,#1d1b15);--film:#181712;--alt:light-dark(#F1E6CC,#211e17);--alt2:light-dark(#E6D7B4,#2b261c);--filmink:#f3ecd9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--acc)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:14px}
+h3{font-size:26px}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
+.hero{position:relative;min-height:min(78svh,720px);display:grid;align-items:end;color:#fff8e7;overflow:hidden;background:#1d1b15}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,12,0) 40%,rgba(20,18,12,.72))}
+.hero .cap{position:relative;z-index:1;padding:clamp(24px,5vw,64px) max(5vw,18px)}
+.hero .brand{font-size:14px;letter-spacing:.02em;opacity:.85;margin-bottom:10px}
+.hero h1{font-size:clamp(46px,9vw,104px)}
+.hero .when{font-size:17px;margin-top:12px;opacity:.92}
+.hero .photo{position:absolute;right:max(5vw,18px);top:20px;z-index:1;font-size:13px;opacity:.75;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.unfold{padding:clamp(72px,14vw,180px) max(5vw,18px) clamp(40px,7vw,96px)}
+.u{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(48px,9.5vw,120px);line-height:1;letter-spacing:-.02em;margin:0;max-width:11ch;text-wrap:balance}
+.u span{display:inline-block;transition:opacity 1.2s ease,transform 1.2s ease,filter 1.2s ease}
+.js .u span{opacity:0;transform:translateY(22px);filter:blur(8px)}
+.js .u.in span{opacity:1;transform:none;filter:none}
+.u.in span:nth-child(2){transition-delay:.35s}.u.in span:nth-child(3){transition-delay:.7s}.u.in span:nth-child(4){transition-delay:1.05s}.u.in span:nth-child(5){transition-delay:1.5s;color:var(--acc)}
+.rule{height:1px;background:var(--acc);width:0;margin-top:clamp(24px,4vw,44px);transition:width 1.6s ease 2.2s}
+.js .u.in+.rule,.rule.in{width:min(320px,60%)}
+html:not(.js) .rule{width:min(320px,60%)}
+.letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+.letter p{font-size:17px}
+.sign{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px}
+.seconds{border-left:1px solid var(--line);padding-left:clamp(18px,3vw,36px)}
+.seconds li{margin-bottom:12px}
+.once{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(40px,5.2vw,58px);line-height:1.02;letter-spacing:-.01em;color:var(--acc);margin:0 0 14px;text-wrap:balance}
+.seconds ul{padding-left:18px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.tab{font:500 15px Manrope,sans-serif;padding:11px 18px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,.frame:focus-visible,.nav button:focus-visible,summary:focus-visible,.pick:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.filmband{background:var(--film);color:var(--filmink)}
+.filmband h2{color:var(--filmink)}
+.filmband .lede{color:#c9c1ab;max-width:62ch}
+.filmband .tab{color:var(--filmink);border-color:#4a463b}
+.filmband .tab[aria-pressed=true]{background:var(--filmink);color:var(--film)}
+.strip{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 0;background:#0e0d0a;border-radius:4px;scrollbar-width:thin}
+.frame{flex:0 0 clamp(200px,24vw,250px);scroll-snap-align:start;position:relative;padding:30px 12px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.frame::before,.frame::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,#2b2920 10px 22px,transparent 22px 30px)}
+.frame::before{top:6px}.frame::after{bottom:6px}
+.cell{height:170px;border-radius:3px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#3a2f1d,#1f1a12);border:1px solid #3d382b;transition:opacity .25s,transform .25s}
+.frame[aria-current=true] .cell{background:linear-gradient(160deg,#8F6428,#4a3418);border-color:#d6a764;transform:translateY(-3px)}
+.frame.off .cell{opacity:.35}
+.cell .t{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.05}
+.cell .s{font-size:13px;color:#e7dcc0}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#f3ecd9;color:#181712;align-self:flex-start}
+.nav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid #4a463b;background:transparent;color:var(--filmink);font-size:18px;cursor:pointer}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);margin-top:22px;border-top:1px solid #36332a;padding-top:22px}
+.detail h3{color:var(--filmink);margin-bottom:8px}
+.detail .q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.3;color:#e9dfc5}
+.detail .k{font-size:13px;color:#a59e89;margin-bottom:4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;max-width:900px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 22px;display:flex;flex-direction:column}
+.opt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.opt .rec{font-size:13px;color:var(--acc);font-weight:600;min-height:20px}
+.price{font-family:'Cormorant Garamond',serif;font-size:46px;line-height:1;margin:10px 0 6px;font-variant-numeric:lining-nums}
+.break{font-size:13px;color:var(--mute);margin-bottom:18px}
+.lab{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
+.opt ul{list-style:none;padding:0;margin:0}
+.opt li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.opt li:first-child{border-top:0}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" +";color:var(--acc)}
+details[open] summary::after{content:" –"}
+details p{font-size:14px;color:var(--mute);margin:6px 0 2px}
+.pay{margin-top:auto;padding-top:18px;font-size:15px;border-top:1px solid var(--line)}
+.pay div{display:flex;justify-content:space-between;gap:12px}
+.pay b{font-weight:600;white-space:nowrap;flex:none}
+.pick{margin-top:16px;font:600 15px Manrope,sans-serif;min-height:44px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.opt.sel .pick{background:var(--ink);color:var(--bg)}
+.adds{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px;max-width:640px}
+.adds ul{list-style:none;margin:0;padding:0}
+.adds li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.adds li:first-child{border-top:0}
+.adds b{font-weight:600;white-space:nowrap;flex:none}
+.note{font-size:14px;color:var(--mute);margin-top:18px;max-width:80ch}
+.gift{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 22px;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;max-width:900px}
+.gift b{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.film{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.film .im{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:var(--film)}
+.film .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.film:hover .im img{transform:scale(1.03)}
+.film h3{font-size:24px}
+.film .w{font-size:14px;color:var(--mute)}
+.film .go{font-size:14px;font-weight:600;color:var(--acc)}
+.film .why{font-size:15px;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;margin-top:18px;min-height:48px;padding:0 20px;border-radius:999px;font:600 15px Manrope,sans-serif;text-decoration:none;border:1px solid var(--ink);color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.mail{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+.cta{display:flex;flex-direction:column;align-items:center;margin-top:34px}
+.cta .btn{background:var(--filmink);color:var(--film);border-color:var(--filmink);min-width:min(100%,320px)}
+.cta .mail{color:#a59e89}
+.family{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:start}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:720px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:baseline;font-size:17px}
+.filmband .steps li{color:var(--filmink)}.filmband .contact{color:#d9cfb6}.filmband .contact a{color:#d6a764}
+.steps li::before{content:counter(s);font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--acc)}
+.contact{margin-top:26px;font-size:16px}
+footer{background:var(--film);color:#a59e89;padding:28px max(5vw,18px);font-size:13px;border-top:1px solid #36332a}
+@media(max-width:900px){.opts,.films{grid-template-columns:minmax(0,1fr)}.letter,.family,.detail{grid-template-columns:minmax(0,1fr)}.seconds{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}}
+@media(max-width:600px){.hero .photo{left:max(5vw,18px);right:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .u span{opacity:1;transform:none;filter:none}.rule{width:min(320px,60%)}}
+</style>
+
+</head>
+<body>
+
+<header class="hero">
+<img src="huynh-diana.jpg" alt="A bride in profile at a sunlit window, her bridesmaids behind her, on film">
+<div class="photo">Huỳnh &amp; Diana, Da Nang · filmed by Cao Vi</div>
+<div class="cap">
+<div class="brand">Sekun's Collection · for JaMeelia &amp; Vladislav</div>
+<h1>JaMeelia &amp; Vladislav</h1>
+<div class="when">Thursday 18 November 2027 · Howey Mansion, Central Florida</div>
+</div>
+</header>
+
+<section class="unfold"><div class="wrap">
+<p class="u" id="unf" aria-label="Your story is still unfolding."><span>Your</span> <span>story</span> <span>is</span> <span>still</span> <span>unfolding.</span></p>
+<div class="rule"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap letter">
+<div>
+<p class="sign">From Kit and Cao Vi</p>
+</div>
+<div>
+<p>Hi JaMeelia and Vladislav,</p>
+<p>Thank you again for making time for us on Wednesday evening. We loved meeting the two of you!</p>
+<p>You told us you want a wedding that's fun, that keeps your goofy side, and that holds on to the best memories. So we made this page to show you how we'd film it: what we'll film, the films you'll keep, and how each option works.</p>
+<div class="seconds">
+<p class="once">A wedding happens once.</p>
+<p>And the moments that stay are rarely the planned ones.</p>
+<ul>
+<li>The joke only you two understand, finally on camera.</li>
+<li>Your best friend laughing at the toast, then looking away.</li>
+<li>Your family, in their own words, telling the story of you two.</li>
+</ul>
+<p style="margin-top:14px">Not a highlight reel. A story.<br>One you'll want to watch again, and so will everyone who was there.</p>
+</div>
+<p>There's one film we held back on the call, and it's the first one below. Take your time, click through, and enjoy it.</p>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--alt)"><div class="wrap">
+<h2>Watch our films</h2>
+<p style="max-width:62ch">Watch with the sound on. Start with Huỳnh &amp; Diana. It's the film we think of when a couple tells us they want their goofy side kept.</p>
+<div class="films">
+<a class="film" href="https://cueday.io/sekunscollection/huynh-diana" target="_blank" rel="noopener">
+<div class="im"><img src="huynh-diana.jpg" alt="A bride in profile at a window, her bridesmaids behind her in the light"></div>
+<h3>“We're like two halves of the brain”</h3><div class="w">Huỳnh &amp; Diana · a destination wedding in Da Nang, Vietnam</div>
+<p class="why">The one we didn't show on the call. Huỳnh and Diana are still waiting for their complete film, so this is an early look.</p><span class="go">Watch the film →</span></a>
+<a class="film" href="https://cueday.io/sekunscollection/veejay-and-ryan" target="_blank" rel="noopener">
+<div class="im"><img src="bride.jpg" alt="A bride at the Brooklyn waterfront with the Manhattan Bridge behind her"></div>
+<h3>A dreamy wedding in Brooklyn</h3><div class="w">Veejay &amp; Ryan · Brooklyn, New York</div>
+<p class="why">The film from our call. The Super 8 reel you liked is in their gallery, with the teaser, the wedding film, and the full day.</p><span class="go">Watch the films →</span></a>
+</div>
+</div></section>
+
+<section class="band filmband" id="day"><div class="wrap">
+<h2>Your day, frame by frame</h2>
+<p class="lede">Choose an option, then tap a frame to see what we film at each part of the day. Frames that an option doesn't cover go dim.</p>
+<div class="tabs" role="group" aria-label="Choose an option">
+<button class="tab" data-o="day" aria-pressed="true">The Day</button>
+<button class="tab" data-o="story" aria-pressed="false">The Story</button>
+</div>
+<div class="strip" id="strip" tabindex="0" aria-label="The wedding day as a film strip"></div>
+<div class="nav"><button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button></div>
+<div class="detail" aria-live="polite">
+<div><div class="k">The seconds nobody planned</div><p class="q" id="dq"></p></div>
+<div><div class="k" id="dk"></div><h3 id="dt"></h3><p id="dd" style="color:#d9cfb6"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="options" style="background:var(--alt)"><div class="wrap">
+<h2>The Investment</h2>
+<p style="max-width:62ch">Howey Mansion is close to our Orlando base, so neither option has a travel fee. Tap any film to see what it is.</p>
+<div class="gift"><b>A year-end gift</b><span>Reserve your date by Thursday 31 December 2026 and we'll include a roll of Super 8 ($800 value) with The Day, or an extra roll with The Story. Your day is filmed on digital and film side by side, the mix you liked on our call.</span></div>
+<div class="opts" id="opts"></div>
+<div class="adds"><div class="lab" style="margin-top:0">Add to either option</div><ul>
+<li><span>The complete ceremony, as its own film</span><b>$400</b></li>
+<li><span>Full speeches</span><b>$400</b></li>
+<li><span>A wedding short within 48 hours</span><b>$500</b></li>
+<li><span>Express delivery, within 14 days</span><b>$750</b></li>
+</ul></div>
+<p class="note">Shorts arrive within three weeks of the wedding; the films within twelve weeks, in a private gallery you can share. Prices in US dollars.</p>
+</div></section>
+
+<section class="band" style="background:var(--alt2)"><div class="wrap family">
+<div>
+<h2>Still looking for a photographer?</h2>
+<p>You mentioned you haven't chosen a photographer or a planner yet. Cao Vi is happy to share recommendations whenever you're ready.</p>
+</div>
+<div>
+<p class="w" style="color:var(--mute);font-size:14px">Just ask in your reply to Kit's email, and Cao Vi will send a few names.</p>
+</div>
+</div></section>
+
+<section class="band filmband"><div class="wrap">
+<h2>What happens next</h2>
+<ol class="steps">
+<li>Watch the films together, and talk it over.</li>
+<li>Reply to Kit's email with the option you'd like, or with any questions. A short call with Cao Vi is always possible.</li>
+<li>We send the agreement and the payment link the same day. Pay by Zelle or payment link; cards add 4%.</li>
+<li>Your date is held, and your price is fixed. Once your details are settled, a planning call with Cao Vi: who you want in your film, and which guests we talk with.</li>
+</ol>
+<div class="cta"><a class="btn" href="mailto:kit.sekunscollection@gmail.com?subject=18%20November%202027%20Wedding%20Film%20%E2%80%94%20JaMeelia%20%26%20Vladislav">Reserve 18 November 2027 →</a><p class="mail">kit.sekunscollection@gmail.com</p></div>
+<p class="contact">Kit Hoang, Operations &amp; Client Manager · (689) 268-5219 · <a href="mailto:kit.sekunscollection@gmail.com">kit.sekunscollection@gmail.com</a><br><a href="https://www.sekunscollection.com" target="_blank" rel="noopener">sekunscollection.com</a> · Instagram @sekun.collection</p>
+</div></section>
+
+<footer>Sekun's Collection · Cao Vi, cinematographer · Weddings on Super 8, 16mm and digital · Los Angeles · Orlando · Worldwide</footer>
+
+<script>
+{
+const O={
+day:{name:'The Day',rec:'Built around our call',price:'$3,800',brk:'Flat price · no travel fee',cov:['Up to 8 hours of coverage at Howey Mansion','Cao Vi as your dedicated cinematographer, who also edits your film','Digital, plus a roll of Super 8 with our year-end gift ($800 value)'],
+films:['film68d','teaser','s8roll'],half:'$1,900'},
+story:{name:'The Story',rec:'Two-camera coverage',price:'$5,500',brk:'Flat price · no travel fee',cov:['8–10 hours, from getting ready to the last dance','Cao Vi and a second cinematographer','Digital and Super 8 woven together from start to finish','One extra roll of Super 8 with our year-end gift','Your guests’ words all evening'],
+films:['film68','high','short3','s8all','best'],half:'$2,750'}};
+const F={
+film68d:['Wedding film, 6–8 minutes (expanded with your Super 8)','Your day told as one story, in order. The film you’ll watch on anniversaries.'],
+teaser:['Teaser film, 1–2 minutes','Delivered within three weeks so you can relive the feeling right away.'],
+film68:['Wedding film, 6–8 minutes','Your day as one story, from getting ready to the last dance, with your guests’ voices woven through. The film you’ll watch on anniversaries.'],
+high:['Highlight film, 1–2 minutes','How the day felt, cut to music. The one you send to everyone.'],
+short3:['3 wedding shorts, 20–40 seconds each','One moment apiece: a vow, a toast, the first dance. They arrive within three weeks, long before the film.'],
+s8roll:['Super 8 film, one roll, uncut','Film-camera footage: warm, a little imperfect, the way you’ll remember the day.'],
+s8all:['Super 8 film, every roll, uncut','Film-camera footage through the whole day, warm and a little imperfect. People stop performing in front of a film camera.'],
+best:['Best footage, color graded','The best footage of the whole day, color graded and in order on one timeline. For when you want to relive all of it.']};
+const S=[
+{n:'Getting ready',s:'The finishing touches',q:'A last look in the mirror, and someone making you laugh right before it.',day:null,off:'The Day begins just before the ceremony, as your guests arrive. Getting ready is part of The Story.',story:'We arrive for the finishing touches and the last minutes before you see each other, so both of you are in the story from its first frame.'},
+{n:'The ceremony',s:'Your vows at Howey Mansion',q:'While you say your vows, the people who love you are hearing them.',day:'Cao Vi films your vows.',story:'Two cameras, so your vows and the faces hearing them are caught in the same moment.'},
+{n:'Cocktail hour',s:'Your guests, in their own words',q:'A friend telling the camera the story only they know about you two.',day:'A guest interview slot during cocktail hour, planned ahead with you.',story:'Your guests speak to camera through the evening, not only at cocktail hour.'},
+{n:'Dinner and speeches',s:'The toasts',q:'The toast that goes off-script, and the table that hears it first.',day:'Speeches in the film.',story:'Speeches in the film, with a second camera on the room as it listens.'},
+{n:'Dancing',s:'The goofy side',q:'The first dance, and the moment the two of you stop trying to look serious.',day:'Filmed to the end of your coverage, on digital and your Super 8 roll.',story:'Two cameras on the dance floor, on digital and Super 8.'},
+{n:'After the wedding',s:'Your gallery',q:'Watching it all again, and seeing what you missed.',day:'Your teaser within three weeks; the film within twelve weeks, in a private gallery.',story:'Three shorts within three weeks; every film within twelve weeks, in a private gallery.'}];
+let o='day',f=1;
+try{const v=localStorage.getItem('jv-opt');if(O[v])o=v}catch(e){}
+const strip=document.getElementById('strip'),opts=document.getElementById('opts');
+const txt=(st,k)=>k==='day'?st.day:st.story;
+function render(){
+document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o));
+strip.innerHTML=S.map((st,i)=>{const off=!txt(st,o);return `<button class="frame${off?' off':''}" data-i="${i}" aria-current="${i===f}"><div class="cell"><span class="tag">${off?'Not in '+O[o].name:'Filmed'}</span><div><div class="t">${st.n}</div><div class="s">${st.s}</div></div></div></button>`}).join('');
+const st=S[f],t=txt(st,o);
+document.getElementById('dq').textContent=st.q;
+document.getElementById('dk').textContent=O[o].name;
+document.getElementById('dt').textContent=st.n;
+document.getElementById('dd').textContent=t||st.off||'';
+opts.innerHTML=Object.keys(O).map(k=>{const x=O[k];return `<article class="opt${k===o?' sel':''}"><div class="rec">${x.rec}</div><h3>${x.name}</h3><div class="price">${x.price}</div><div class="break">${x.brk}</div><div class="lab">Coverage</div><ul>${x.cov.map(c=>`<li>${c}</li>`).join('')}</ul><div class="lab">The films you keep</div><ul>${x.films.map(id=>`<li><details><summary>${F[id][0]}</summary><p>${F[id][1]}</p></details></li>`).join('')}</ul><div class="pay"><div><span>Retainer, holds 18 Nov 2027</span><b>${x.half}</b></div><div><span>Balance, due 19 Oct 2027</span><b>${x.half}</b></div></div><a class="btn solid" href="mailto:kit.sekunscollection@gmail.com?subject=${encodeURIComponent('18 November 2027 Wedding Film — JaMeelia & Vladislav ('+x.name+')')}">Reserve with ${x.name} →</a><p class="mail">Opens an email to kit.sekunscollection@gmail.com</p><button class="pick" data-o="${k}">${k===o?'Showing on the film strip':'See it on the film strip'}</button></article>`}).join('');
+}
+function setO(k){o=k;try{localStorage.setItem('jv-opt',k)}catch(e){}render()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setO(b.dataset.o)));
+opts.addEventListener('click',e=>{const b=e.target.closest('.pick');if(b){setO(b.dataset.o);document.getElementById('day').scrollIntoView({behavior:'smooth'})}});
+strip.addEventListener('click',e=>{const b=e.target.closest('.frame');if(b){f=+b.dataset.i;render();strip.children[f].scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'})}});
+const go=d=>{f=Math.max(0,Math.min(S.length-1,f+d));render();strip.children[f].scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+render();
+const u=document.getElementById('unf');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){u.classList.add('in');io.disconnect()}})},{threshold:.6});io.observe(u)}else{u.classList.add('in')}
+}
+</script>
+</body>
+</html>
